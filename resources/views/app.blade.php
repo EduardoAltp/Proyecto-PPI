@@ -1,47 +1,57 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}"  @class(['dark' => ($appearance ?? 'system') == 'dark'])>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('titulo', 'Concesionario')</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{{ route('catalogo.index') }}">Concesionario</a>
+        <div class="navbar-nav me-auto">
+            <a class="nav-link" href="{{ route('catalogo.index') }}">Catálogo</a>
+            @auth
+                <a class="nav-link" href="{{ route('citas.index') }}">Mis citas</a>
+                <a class="nav-link" href="{{ route('favoritos.index') }}">Favoritos</a>
+                @if (auth()->user()->esAdmin())
+                    <a class="nav-link" href="{{ route('admin.autos.index') }}">Autos</a>
+                    <a class="nav-link" href="{{ route('admin.marcas.index') }}">Marcas</a>
+                    <a class="nav-link" href="{{ route('admin.modelos.index') }}">Modelos</a>
+                    <a class="nav-link" href="{{ route('admin.citas.index') }}">Citas (admin)</a>
+                @endif
+            @endauth
+        </div>
+        <div class="navbar-nav">
+            @auth
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="btn btn-sm btn-outline-light">Salir</button>
+                </form>
+            @else
+                <a class="nav-link" href="{{ route('login') }}">Entrar</a>
+                <a class="nav-link" href="{{ route('register') }}">Registrarse</a>
+            @endauth
+        </div>
+    </div>
+</nav>
 
-        {{-- Inline script to detect system dark mode preference and apply it immediately --}}
-        <script>
-            (function() {
-                const appearance = '{{ $appearance ?? "system" }}';
+<div class="container pb-5">
+    @if (session('ok'))
+        <div class="alert alert-success">{{ session('ok') }}</div>
+    @endif
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-                if (appearance === 'system') {
-                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-                    if (prefersDark) {
-                        document.documentElement.classList.add('dark');
-                    }
-                }
-            })();
-        </script>
-
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
-        <style>
-            html {
-                background-color: oklch(1 0 0);
-            }
-
-            html.dark {
-                background-color: oklch(0.145 0 0);
-            }
-        </style>
-
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-        @fonts
-
-        @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
-        <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
-        </x-inertia::head>
-    </head>
-    <body class="font-sans antialiased">
-        <x-inertia::app />
-    </body>
+    @yield('contenido')
+</div>
+</body>
 </html>
