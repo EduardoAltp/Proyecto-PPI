@@ -12,24 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('autos', function (Blueprint $table) {
-<<<<<<< HEAD
-            $table->id();
-            $table->foreignId('modelo_id')->constrained('modelos');
-            $table->unsignedSmallInteger('anio');
-            $table->decimal('precio', 12, 2);
-            $table->unsignedInteger('kilometraje')->nullable(); // solo seminuevos
-            $table->string('color');
-            $table->string('transmision');
-            $table->string('combustible');
-            $table->string('tipo');         // sedán, SUV, pickup...
-            $table->string('condicion');    // nuevo / seminuevo
-            $table->text('descripcion')->nullable();
-            $table->string('estado')->default('disponible');
-            $table->string('vin')->unique();
-            $table->string('folio')->unique();
-            $table->timestamps();
-        });
-=======
     $table->id();
     $table->foreignId('modelo_id')->constrained('modelos');
     $table->unsignedSmallInteger('anio');
@@ -47,7 +29,6 @@ return new class extends Migration
     $table->softDeletes();
     $table->timestamps();
 });
->>>>>>> origin/jose
     }
 
     /**
