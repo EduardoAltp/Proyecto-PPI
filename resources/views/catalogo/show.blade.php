@@ -5,12 +5,25 @@
 
 <div class="row mt-3">
     <div class="col-md-6">
-        @forelse ($auto->imagenes as $img)
-            <img src="{{ asset('storage/'.$img->ruta) }}" class="img-fluid rounded mb-2">
-        @empty
-            <p class="text-muted">Sin fotografías.</p>
-        @endforelse
-    </div>
+    @php $fotos = $auto->imagenes; @endphp
+    @if ($fotos->count() > 1)
+        <div id="galeria" class="carousel slide mb-3" data-bs-ride="false">
+            <div class="carousel-inner rounded shadow-sm">
+                @foreach ($fotos as $i => $img)
+                    <div class="carousel-item {{ $i === 0 ? 'active' : '' }}">
+                        <img src="{{ asset('storage/'.$img->ruta) }}" class="d-block w-100" style="max-height:420px;object-fit:cover" alt="Foto {{ $i + 1 }}">
+                    </div>
+                @endforeach
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#galeria" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#galeria" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+    @elseif ($fotos->count() === 1)
+        <img src="{{ asset('storage/'.$fotos->first()->ruta) }}" class="img-fluid rounded shadow-sm mb-3" alt="Foto del auto">
+    @else
+        <div class="bg-secondary-subtle text-muted rounded d-flex align-items-center justify-content-center" style="height:300px">Sin fotografías</div>
+    @endif
+</div>
     <div class="col-md-6">
         <table class="table">
             <tr><th>Precio</th><td>${{ number_format($auto->precio, 2) }}</td></tr>
