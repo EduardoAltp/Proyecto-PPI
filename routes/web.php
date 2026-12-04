@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\FavoritoController;
+use App\Http\Controllers\DashboardController;
+use Inertia\Inertia;
 
 // Público
 Route::get('/', [CatalogoController::class, 'index'])->name('catalogo.index');
@@ -33,7 +35,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+    Route::get('dashboard', fn () => Inertia::render('Dashboard', [
+        'esAdmin' => auth()->user()->esAdmin(),
+    ]))->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
