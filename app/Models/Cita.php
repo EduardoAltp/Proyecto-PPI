@@ -12,5 +12,6 @@ class Cita extends Model
                        'telefono_contacto','email_contacto','comentarios','estatus'];
     protected $casts = ['fecha' => 'datetime'];
     public function user() { return $this->belongsTo(User::class); }
-    public function auto() { return $this->belongsTo(Auto::class); }
+    public function auto() { return $this->belongsTo(Auto::class)->withTrashed();
+    }
 }
