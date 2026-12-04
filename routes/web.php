@@ -10,6 +10,9 @@ use App\Http\Controllers\FavoritoController;
 Route::get('/', [CatalogoController::class, 'index'])->name('catalogo.index');
 Route::get('/catalogo/{auto}', [CatalogoController::class, 'show'])->name('catalogo.show');
 
+Route::get('/', [CatalogoController::class, 'index'])->name('home');
+Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
+
 // Cliente autenticado
 Route::middleware('auth')->group(function () {
     Route::resource('citas', CitaController::class)->except('show');
