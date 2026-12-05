@@ -1,14 +1,19 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\FavoritoController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
+use Inertia\Inertia;
 
 // Público
 Route::get('/', [CatalogoController::class, 'index'])->name('catalogo.index');
 Route::get('/catalogo/{auto}', [CatalogoController::class, 'show'])->name('catalogo.show');
+
+Route::get('/', [CatalogoController::class, 'index'])->name('home');
+Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
 
 // Cliente autenticado
 Route::middleware('auth')->group(function () {
@@ -28,8 +33,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/citas/{cita}', [Admin\CitaController::class, 'update'])->name('citas.update');
 });
 
+
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+    Route::get('dashboard', fn () => Inertia::render('Dashboard', [
+        'esAdmin' => auth()->user()->esAdmin(),
+    ]))->name('dashboard');
 });
 
 require __DIR__.'/settings.php';

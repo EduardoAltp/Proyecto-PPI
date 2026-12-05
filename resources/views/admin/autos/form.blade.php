@@ -2,6 +2,15 @@
 @section('titulo', 'Auto')
 @section('contenido')
 <h1 class="h3 mb-3">{{ $auto->exists ? 'Editar auto '.$auto->folio : 'Registrar auto' }}</h1>
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
 
 <form method="POST" enctype="multipart/form-data" style="max-width:700px"
       action="{{ $auto->exists ? route('admin.autos.update', $auto) : route('admin.autos.store') }}">

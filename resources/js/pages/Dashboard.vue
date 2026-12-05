@@ -1,47 +1,43 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
-import PlaceholderPattern from '@/components/PlaceholderPattern.vue';
-import { dashboard } from '@/routes';
+import { Head, Link, usePage } from '@inertiajs/vue3';
+import AppLayout from '@/layouts/AppLayout.vue';
 
-defineOptions({
-    layout: {
-        breadcrumbs: [
-            {
-                title: 'Dashboard',
-                href: dashboard(),
-            },
-        ],
-    },
-});
+defineProps<{ esAdmin: boolean }>();
+const user = usePage().props.auth.user;
+
+const clienteLinks = [
+    { titulo: 'Mis citas', desc: 'Consulta, reprograma o cancela.', href: '/citas' },
+    { titulo: 'Agendar cita', desc: 'Prueba de manejo o visita.', href: '/citas/create' },
+    { titulo: 'Favoritos', desc: 'Tus autos guardados.', href: '/favoritos' },
+];
+const adminLinks = [
+    { titulo: 'Inventario', desc: 'Registrar, editar y eliminar autos.', href: '/admin/autos' },
+    { titulo: 'Marcas', desc: 'Catálogo de marcas.', href: '/admin/marcas' },
+    { titulo: 'Modelos', desc: 'Catálogo de modelos.', href: '/admin/modelos' },
+    { titulo: 'Citas', desc: 'Ver y cambiar el estatus.', href: '/admin/citas' },
+];
 </script>
 
 <template>
-    <Head title="Dashboard" />
+    <Head title="Menú principal" />
+    <AppLayout>
+        <div class="p-6">
+            <h1 class="text-2xl font-semibold">Hola, {{ user.name }}</h1>
+            <p class="mb-6 text-muted-foreground">
+                {{ esAdmin ? 'Panel de administración' : 'Bienvenido al concesionario' }}
+            </p>
 
-    <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
-    >
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
-            </div>
-            <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
-            >
-                <PlaceholderPattern />
+            <div class="grid gap-4 md:grid-cols-3">
+                <a href="/" class="rounded-xl border p-4 hover:bg-accent">
+                    <h2 class="font-medium">Catálogo</h2>
+                    <p class="text-sm text-muted-foreground">Explora y filtra los autos.</p>
+                </a>
+                <a v-for="l in (esAdmin ? adminLinks : clienteLinks)" :key="l.href" :href="l.href"
+                   class="rounded-xl border p-4 hover:bg-accent">
+                    <h2 class="font-medium">{{ l.titulo }}</h2>
+                    <p class="text-sm text-muted-foreground">{{ l.desc }}</p>
+                </a>
             </div>
         </div>
-        <div
-            class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
-        >
-            <PlaceholderPattern />
-        </div>
-    </div>
+    </AppLayout>
 </template>

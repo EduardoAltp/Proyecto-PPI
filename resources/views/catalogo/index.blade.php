@@ -43,23 +43,42 @@
 
 <div class="row">
     @forelse ($autos as $auto)
-        <div class="col-md-4 mb-4">
-            <div class="card h-100">
-                @if ($auto->imagenes->first())
-                    <img src="{{ asset('storage/'.$auto->imagenes->first()->ruta) }}" class="card-img-top" style="height:200px;object-fit:cover">
-                @endif
-                <div class="card-body">
-                    <h5>{{ $auto->modelo->marca->nombre }} {{ $auto->modelo->nombre }} {{ $auto->anio }}</h5>
-                    <p class="mb-1">${{ number_format($auto->precio, 2) }} · {{ ucfirst($auto->condicion) }} · {{ $auto->tipo }}</p>
-                    <span class="badge bg-secondary">{{ ucfirst($auto->estado) }}</span>
+        @php $foto = $auto->imagenes->first(); @endphp
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="position-relative">
+                    @if ($foto)
+                        <img src="{{ asset('storage/'.$foto->ruta) }}" class="card-img-top"
+                             style="height:200px;object-fit:cover"
+                             alt="{{ $auto->modelo->marca->nombre }} {{ $auto->modelo->nombre }}">
+                    @else
+                        <div class="bg-secondary-subtle text-muted d-flex align-items-center justify-content-center"
+                             style="height:200px">Sin foto</div>
+                    @endif
+                    <span class="badge position-absolute top-0 start-0 m-2 {{ $auto->condicion === 'nuevo' ? 'text-bg-success' : 'text-bg-info' }}">
+                        {{ ucfirst($auto->condicion) }}
+                    </span>
+                    @if ($auto->estado !== 'disponible')
+                        <span class="badge position-absolute top-0 end-0 m-2 {{ $auto->estado === 'vendido' ? 'text-bg-danger' : 'text-bg-warning' }}">
+                            {{ ucfirst($auto->estado) }}
+                        </span>
+                    @endif
                 </div>
-                <div class="card-footer">
-                    <a href="{{ route('catalogo.show', $auto) }}" class="btn btn-sm btn-primary">Ver detalle</a>
+                <div class="card-body">
+                    <h5 class="card-title mb-1">{{ $auto->modelo->marca->nombre }} {{ $auto->modelo->nombre }}</h5>
+                    <p class="text-muted small mb-2">{{ $auto->anio }} · {{ $auto->tipo }} · {{ $auto->transmision }}</p>
+                    <p class="h5 text-primary mb-0">${{ number_format($auto->precio, 2) }}</p>
+                    @if ($auto->kilometraje !== null)
+                        <small class="text-muted">{{ number_format($auto->kilometraje) }} km</small>
+                    @endif
+                </div>
+                <div class="card-footer bg-white border-0 pb-3">
+                    <a href="{{ route('catalogo.show', $auto) }}" class="btn btn-sm btn-primary w-100">Ver detalle</a>
                 </div>
             </div>
         </div>
     @empty
-        <p>No hay autos con esos filtros.</p>
+        <div class="col-12"><div class="alert alert-secondary">No hay autos con esos filtros.</div></div>
     @endforelse
 </div>
 
