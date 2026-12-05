@@ -2,9 +2,7 @@
 
 namespace Database\Factories;
 
-  use App\Models\Auto;
-  use App\Models\Modelo;
-  use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Marca>
@@ -16,8 +14,8 @@ class MarcaFactory extends Factory
      *
      * @return array<string, mixed>
      */
-public function definition(): array
-{
-    return ['nombre' => fake()->unique()->company()];
-}
+    public function definition(): array
+    {
+        return ['nombre' => fake()->unique()->company()];
+    }
 }
