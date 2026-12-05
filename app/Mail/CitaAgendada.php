@@ -17,10 +17,10 @@ class CitaAgendada extends Mailable
     }
 
     public function content(): Content
-{
-    return new Content(
-        markdown: 'emails.cita-agendada',
-        with: ['cita' => $this->cita],
-    );
-}
+    {
+        return new Content(
+            markdown: 'emails.cita-agendada',
+            with: ['cita' => $this->cita],
+        );
+    }
 }

@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\CitaEstadoActualizado;
 use App\Models\Cita;
 use Illuminate\Http\Request;
-use App\Mail\CitaEstadoActualizado;
 use Illuminate\Support\Facades\Mail;
 
 class CitaController extends Controller
@@ -18,21 +18,21 @@ class CitaController extends Controller
     }
 
     public function update(Request $request, Cita $cita)
-{
-    $cita->update($request->validate([
-        'estatus' => 'required|in:pendiente,confirmada,cancelada,realizada',
-    ]));
+    {
+        $cita->update($request->validate([
+            'estatus' => 'required|in:pendiente,confirmada,cancelada,realizada',
+        ]));
 
-    if ($cita->wasChanged('estatus')) {
-        try {
-            Mail::to($cita->email_contacto)->send(
-                new CitaEstadoActualizado($cita->load('auto.modelo.marca'))
-            );
-        } catch (\Throwable $e) {
-            report($e);
+        if ($cita->wasChanged('estatus')) {
+            try {
+                Mail::to($cita->email_contacto)->send(
+                    new CitaEstadoActualizado($cita->load('auto.modelo.marca'))
+                );
+            } catch (\Throwable $e) {
+                report($e);
+            }
         }
-    }
 
-    return back()->with('ok', 'Estatus actualizado.');
-}
+        return back()->with('ok', 'Estatus actualizado.');
+    }
 }

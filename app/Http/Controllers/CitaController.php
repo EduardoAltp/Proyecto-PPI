@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\CitaAgendada;
 use App\Models\Auto;
 use App\Models\Cita;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use App\Mail\CitaAgendada;
-use Illuminate\Support\Facades\Mail;
 
 class CitaController extends Controller
 {
@@ -29,25 +29,25 @@ class CitaController extends Controller
     }
 
     public function store(Request $request)
-{
-    $data = $this->validar($request);
-    $this->validarRestricciones($data);
+    {
+        $data = $this->validar($request);
+        $this->validarRestricciones($data);
 
-    $data['folio'] = 'CIT-'.strtoupper(Str::random(8));
-    $data['user_id'] = auth()->id();
+        $data['folio'] = 'CIT-'.strtoupper(Str::random(8));
+        $data['user_id'] = auth()->id();
 
-    $cita = Cita::create($data);
+        $cita = Cita::create($data);
 
-    try {
-        Mail::to($cita->email_contacto)->send(
-            new CitaAgendada($cita->load('auto.modelo.marca'))
-        );
-    } catch (\Throwable $e) {
-        report($e);
+        try {
+            Mail::to($cita->email_contacto)->send(
+                new CitaAgendada($cita->load('auto.modelo.marca'))
+            );
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return redirect()->route('citas.index')->with('ok', 'Cita agendada.');
     }
-
-    return redirect()->route('citas.index')->with('ok', 'Cita agendada.');
-}
 
     public function edit(Cita $cita)
     {

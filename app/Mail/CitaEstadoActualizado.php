@@ -14,15 +14,15 @@ class CitaEstadoActualizado extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-    subject: 'Tu cita '.$this->cita->folio.' ahora está: '.$this->cita->estatus
-);
+            subject: 'Tu cita '.$this->cita->folio.' ahora está: '.$this->cita->estatus
+        );
     }
 
     public function content(): Content
-{
-    return new Content(
-        markdown: 'emails.cita-estado',
-        with: ['cita' => $this->cita],
-    );
-}
+    {
+        return new Content(
+            markdown: 'emails.cita-estado',
+            with: ['cita' => $this->cita],
+        );
+    }
 }
