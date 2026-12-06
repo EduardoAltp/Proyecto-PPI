@@ -17,7 +17,7 @@ return new class extends Migration
             $t->foreignId('auto_id')->constrained('autos')->onDelete('cascade');
             $t->timestamps();
             $t->unique(['user_id', 'auto_id']);
-});
+        });
     }
 
     /**

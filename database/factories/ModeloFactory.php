@@ -16,11 +16,11 @@ class ModeloFactory extends Factory
      *
      * @return array<string, mixed>
      */
-public function definition(): array
-{
-    return [
-        'marca_id' => Marca::factory(),
-        'nombre'   => fake()->word(),
-    ];
-}
+    public function definition(): array
+    {
+        return [
+            'marca_id' => Marca::factory(),
+            'nombre' => fake()->word(),
+        ];
+    }
 }

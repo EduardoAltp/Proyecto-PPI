@@ -28,12 +28,12 @@ class DatabaseSeeder extends Seeder
 
         // Catálogo real de marcas y modelos
         $catalogo = [
-            'Nissan'     => ['Versa', 'Sentra', 'March', 'Kicks', 'Frontier'],
-            'Toyota'     => ['Corolla', 'Camry', 'RAV4', 'Hilux', 'Yaris'],
+            'Nissan' => ['Versa', 'Sentra', 'March', 'Kicks', 'Frontier'],
+            'Toyota' => ['Corolla', 'Camry', 'RAV4', 'Hilux', 'Yaris'],
             'Volkswagen' => ['Jetta', 'Vento', 'Tiguan', 'Taos'],
-            'Chevrolet'  => ['Aveo', 'Onix', 'Silverado', 'Tracker'],
-            'Mazda'      => ['Mazda 3', 'Mazda 2', 'CX-5', 'CX-30'],
-            'Honda'      => ['Civic', 'CR-V', 'HR-V', 'City'],
+            'Chevrolet' => ['Aveo', 'Onix', 'Silverado', 'Tracker'],
+            'Mazda' => ['Mazda 3', 'Mazda 2', 'CX-5', 'CX-30'],
+            'Honda' => ['Civic', 'CR-V', 'HR-V', 'City'],
         ];
 
         foreach ($catalogo as $marca => $modelos) {
@@ -57,9 +57,9 @@ class DatabaseSeeder extends Seeder
             Cita::factory()->create([
                 'user_id' => $c->id,
                 'auto_id' => $disponibles->random()->id,
-                'fecha'   => now()->addDays($i + 1)->setTime(10, 0),
+                'fecha' => now()->addDays($i + 1)->setTime(10, 0),
                 'nombre_contacto' => $c->name,
-                'email_contacto'  => $c->email,
+                'email_contacto' => $c->email,
             ]);
         }
     }

@@ -17,7 +17,7 @@ return new class extends Migration
             $t->string('ruta');
             $t->string('nombre_original')->nullable();
             $t->timestamps();
-});
+        });
     }
 
     /**

@@ -23,7 +23,7 @@ return new class extends Migration
             $t->text('comentarios')->nullable();
             $t->string('estatus')->default('pendiente');
             $t->timestamps();
-});
+        });
     }
 
     /**

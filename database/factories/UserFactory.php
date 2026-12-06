@@ -57,8 +57,9 @@ class UserFactory extends Factory
             'two_factor_confirmed_at' => now(),
         ]);
     }
+
     public function admin(): static
     {
-    return $this->state(fn () => ['rol' => 'admin']);
+        return $this->state(fn () => ['rol' => 'admin']);
     }
 }

@@ -13,11 +13,11 @@ use Illuminate\Validation\Rule;
 class AutoController extends Controller
 {
     public function index()
-{
-    $autos = Auto::with('modelo.marca', 'imagenes')->latest()->paginate(10);
+    {
+        $autos = Auto::with('modelo.marca', 'imagenes')->latest()->paginate(10);
 
-    return view('admin.autos.index', compact('autos'));
-}
+        return view('admin.autos.index', compact('autos'));
+    }
 
     public function create()
     {

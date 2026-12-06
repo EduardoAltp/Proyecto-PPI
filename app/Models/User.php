@@ -46,7 +46,6 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
-
     public function citas(): HasMany
     {
         return $this->hasMany(Cita::class);
